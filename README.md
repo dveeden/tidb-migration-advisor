@@ -1,8 +1,8 @@
-TiDB Migration Checker
+# TiDB Migration Checker
 
 Checks queries to see which ones may not work with TiDB
 
-# Usage
+## Usage
 
 For a single query
 
@@ -39,7 +39,7 @@ Usage of ./tidb-migration-advisor:
     	show query parsing details, like AST
 ```
 
-# Example
+## Example
 
 ```
 $ ./tidb-migration-advisor -query 'CREATE TABLE t AS SELECT 1'
@@ -67,31 +67,32 @@ Query: CREATE TABLE t AS SELECT 1
 ❌ Check error 0: CREATE TABLE...SELECT is not supported
 ```
 
-# Related resources
+## Related resources
 
 - https://docs.pingcap.com/tidb/stable/mysql-compatibility/
 - [MySQL 8.0 Compatibility](https://github.com/pingcap/tidb/issues/7968)
 - https://docs.pingcap.com/tidb/stable/migrate-from-mariadb/
 
-# Tested
+## Tested
 
 - If query is parsed by the TiDB parser
 - If any functions are known TiDB functions
-- The query is not a CALL statement
+- Various checks for statements and options that are parsed, but are known not to work.
 
-# Not tested
+## Not tested
 
-- If table, column names, etc get resolved.
+- If table and column names actually exist.
 - If arguments to a function are valid.
 - Combination of charset and collation make sense
 - Dependencies between operations for ALTER statements
 
-# TODO & Ideas
+## Development
 
-- Add query source for MySQL Performance Schema
-- Add query source for MySQL binlog (DDL statements)
-
-# Development
+### Resources
 
 - https://pkg.go.dev/github.com/pingcap/tidb/pkg/parser
 - https://pkg.go.dev/github.com/pingcap/tidb/pkg/parser/ast
+
+### TODO & Ideas
+
+- Add query source for MySQL binlog (DDL statements)
